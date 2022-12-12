@@ -1,5 +1,3 @@
-# Manual pkg_replace
-
 ## NAME
 pkg_replace — a utility for upgrading installed packages
 ## SYNOPSIS
