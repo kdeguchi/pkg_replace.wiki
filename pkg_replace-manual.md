@@ -2,8 +2,8 @@
 pkg_replace — a utility for upgrading installed packages
 ## SYNOPSIS
 pkg_replace [ -habBcCddfFiJknNOpPPqrRRuvVwW] [ --automatic] [ --batch]
-[ --clean] [ --cleanup] [ --config] [ --debug] [ --exclude pkgname]
-[ --force-config] [ --noclean] [ --nocleanup] [ --noconfig]
+[ --clean] [ --cleanup] [ --config] [ --debug][ --force-config]
+[ --noclean] [ --nocleanup] [ --noconfig]
 [ --version] [ -j jobs] [ -l file] [ -L prefix] [ -m make_args]
 [ -M make_env] [-U pkgname] [ -x pkgname] [[pkgname[=package]] [package]
 [pkgorigin] . . .]
@@ -136,7 +136,8 @@ Be forced to use binary packages. Never use the port even if a package is not av
 
 In addition to the specified packages, replace all packages that depend on those packages as well.
 
-**-U**
+**-U** GLOB
+
 Unlock packages matching the specified glob pattern before deinstall packages.
 
 **-u**
@@ -163,7 +164,7 @@ Do not “make clean” before each build. This is the default.
 
 Do not “make clean” after each installation.
 
-**-x**, **--exclude** GLOB
+**-x** GLOB
 
 Do not replace packages matching the specified glob pattern.
 ## EXAMPLES
