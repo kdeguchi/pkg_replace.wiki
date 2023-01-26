@@ -215,7 +215,7 @@ or
 
 `pkg_replace graphics/py-cairo@py37`
 ## COMPATIBILITY
-The portupgrade(1) options -A, -B, -D, -e, -o, -q, -s, -S, -u and -y are no longer sup-
+The portupgrade(1) options -A, -B, -D, -e, -o, -q, -s, -S and -y are no longer sup-
 ported.
 ## SEE ALSO
 portupgrade(1), pkg(8) ports(7),
