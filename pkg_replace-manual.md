@@ -5,7 +5,7 @@ pkg_replace [ -habBcCddfFiJknNOpPPqrRRuvVwW] [ --automatic] [ --batch]
 [ --clean] [ --cleanup] [ --config] [ --debug] [ --exclude pkgname]
 [ --force-config] [ --noclean] [ --nocleanup] [ --noconfig]
 [ --version] [ -j jobs] [ -l file] [ -L prefix] [ -m make_args]
-[ -M make_env] [ -x pkgname] [[pkgname[=package]] [package]
+[ -M make_env] [-U pkgname] [ -x pkgname] [[pkgname[=package]] [package]
 [pkgorigin] . . .]
 ## DESCRIPTION
 The pkg_replace command is used to upgrade installed packages.
@@ -135,6 +135,9 @@ Be forced to use binary packages. Never use the port even if a package is not av
 **-r**
 
 In addition to the specified packages, replace all packages that depend on those packages as well.
+
+**-U**
+Unlock packages matching the specified glob pattern before deinstall packages.
 
 **-u**
 
