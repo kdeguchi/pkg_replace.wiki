@@ -170,12 +170,12 @@ Do not replace packages matching the specified glob pattern.
 ## EXAMPLES
 * pkgname examples:
 name-version, name and shell glob.
-
-glib-2.36.3_2, glib and “glib∗”
+`glib-2.36.3_2`, `glib` and `“glib∗”`
 * pkgorigin examples:
-devel/glib20
+`devel/glib20`
 * Path:
 Absolute and relative paths are allowed.
+`/home/foo/my_ports/audio/mpg123`, `../../audio/mpg123`
 * Install glib:
 `pkg_replace -N devel/glib20`
 * Install py-cairo with FLAVOR=py37
