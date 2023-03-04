@@ -1,7 +1,7 @@
 ## NAME
 pkg_replace — a utility for upgrading installed packages
 ## SYNOPSIS
-pkg_replace [ -habBcCddfFiJknNOpPPqrRRuvVwW] [ --automatic] [ --batch]
+pkg_replace [ -habBcCddfFiJknNOpPPqrRRUuvVwW] [ --automatic] [ --batch]
 [ --clean] [ --cleanup] [ --config] [ --debug][ --force-config]
 [ --noclean] [ --nocleanup] [ --noconfig]
 [ --version] [ -j jobs] [ -l file] [ -L prefix] [ -m make_args]
