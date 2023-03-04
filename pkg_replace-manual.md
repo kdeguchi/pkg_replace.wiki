@@ -169,50 +169,34 @@ Do not “make clean” after each installation.
 Do not replace packages matching the specified glob pattern.
 ## EXAMPLES
 * pkgname examples:
-
 name-version, name and shell glob.
 
 glib-2.36.3_2, glib and “glib∗”
 * pkgorigin examples:
-
 devel/glib20
 * Path:
-
 Absolute and relative paths are allowed.
 * Install glib:
-
 `pkg_replace -N devel/glib20`
 * Install py-cairo with FLAVOR=py37
-
 `pkg_replace -m FLAVOR=py37 -N graphics/py-cairo`
-
 or
-
 `pkg_replace -N graphics/py-cairo@py37`
 * Replace glib:
-
 `pkg_replace glib`
 * Replace perl and all packages that depend on it:
-
 `pkg_replace -r perl`
 * If the xterm package is already installed, replace it with xterm-220:
-
 `pkg_replace /usr/ports/packages/All/xterm-220.tbz`
 * Replace XFree86-libraries with /usr/ports/x11/xorg-libraries:
-
 `pkg_replace XFree86-libraries=/usr/ports/x11/xorg-libraries`
 * Replace XFree86-libraries with pkgorigin x11/xorg-libraries:
-
 `pkg_replace XFree86-libraries=x11/xorg-libraries`
 * Replace XFree86-libraries with /var/tmp/xorg-libraries-6.9.0 package:
-
 pkg_replace XFree86-libraries=/var/tmp/xorg-libraries-6.9.0.tbz
 * Replace graphics/py-cairo with FLAVOR=py37
-
 `pkg_replace -m FLAVOR=py37 graphics/py-cairo`
-
 or
-
 `pkg_replace graphics/py-cairo@py37`
 ## COMPATIBILITY
 The portupgrade(1) options -A, -B, -D, -e, -o, -q, -s, -S and -y are no longer sup-
