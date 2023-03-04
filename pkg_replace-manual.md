@@ -194,7 +194,7 @@ or
 `pkg_replace XFree86-libraries=x11/xorg-libraries`
 * Replace XFree86-libraries with /var/tmp/xorg-libraries-6.9.0 package:
 `pkg_replace XFree86-libraries=/var/tmp/xorg-libraries-6.9.0.tbz`
-* Replace graphics/py-cairo with FLAVOR=py37
+* Replace graphics/py-cairo with FLAVOR=py37:
 `pkg_replace -m FLAVOR=py37 graphics/py-cairo`
 or
 `pkg_replace graphics/py-cairo@py37`
