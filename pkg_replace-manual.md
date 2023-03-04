@@ -168,10 +168,10 @@ Do not “make clean” after each installation.
 
 Do not replace packages matching the specified glob pattern.
 ## EXAMPLES
-* pkgname examples:
+* **pkgname** examples:
 name-version, name and shell glob.
 `glib-2.36.3_2`, `glib` and `“glib∗”`
-* pkgorigin examples:
+* **pkgorigin** examples:
 `devel/glib20`
 * Path:
 Absolute and relative paths are allowed.
