@@ -201,7 +201,7 @@ or
 ## COMPATIBILITY
 The portupgrade(1) options -A, -B, -D, -e, -o, -q, -s, -S and -y are no longer supported.
 ## SEE ALSO
-portupgrade(1), pkg(8) ports(7),
+portupgrade(1), pkg(8), ports(7),
 ## AUTHORS
 Securedog <securedog@users.sourceforge.jp>
 
