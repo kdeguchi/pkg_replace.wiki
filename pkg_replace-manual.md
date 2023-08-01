@@ -5,7 +5,7 @@ pkg_replace [ -habBcCddfFiJknNOpPPqrRRUuvVwW] [ --automatic] [ --batch]
 [ --clean] [ --cleanup] [ --config] [ --debug][ --force-config]
 [ --noclean] [ --nocleanup] [ --noconfig]
 [ --version] [ -j jobs] [ -l file] [ -L prefix] [ -m make_args] [ -M make_env]
-[-t make_target] [-U pkgname] [ -x pkgname] [[pkgname[=package]] [package]
+[-t make_target] [ -x pkgname] [[pkgname[=package]] [package]
 [pkgorigin] . . .]
 ## DESCRIPTION
 The pkg_replace command is used to upgrade installed packages.
@@ -140,9 +140,9 @@ In addition to the specified packages, replace all packages that depend on those
 
 Do “make make_target” only.
 
-**-U** GLOB
+**-U**
 
-Unlock packages matching the specified glob pattern before deinstall packages.
+Unlock packages before deinstall packages and lock packages again after install.
 
 **-u**
 
