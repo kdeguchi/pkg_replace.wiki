@@ -4,8 +4,8 @@ pkg_replace — a utility for upgrading installed packages
 pkg_replace [ -habBcCddfFiJknNOpPPqrRRUuvVwW] [ --automatic] [ --batch]
 [ --clean] [ --cleanup] [ --config] [ --debug][ --force-config]
 [ --noclean] [ --nocleanup] [ --noconfig]
-[ --version] [ -j jobs] [ -l file] [ -L prefix] [ -m make_args]
-[ -M make_env] [-U pkgname] [ -x pkgname] [[pkgname[=package]] [package]
+[ --version] [ -j jobs] [ -l file] [ -L prefix] [ -m make_args] [ -M make_env]
+[-t make_target] [-U pkgname] [ -x pkgname] [[pkgname[=package]] [package]
 [pkgorigin] . . .]
 ## DESCRIPTION
 The pkg_replace command is used to upgrade installed packages.
