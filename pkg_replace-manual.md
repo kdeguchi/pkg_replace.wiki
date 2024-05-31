@@ -16,21 +16,21 @@ The pkg_replace command is used to upgrade installed packages.
 ## OPTIONS
 The following options are supported:
 
-**-a**
+**-a**, **--all**
 
 Do with all the installed packages.
-
-**-b**
-
-Keep backup packages of the old versions. By default, the created backup package will be deleted after installation.
-
-**-B**
-
-Do not backup old packages.
 
 **--automatic**
 
 Set automatic flag for the package. This affects the operation of pkg-autoremove(8).
+
+**-b**, **--backup-package**
+
+Keep backup packages of the old versions. By default, the created backup package will be deleted after installation. See also, **--no-backup-package**.
+
+**-B, --no-backup**
+
+Do not backup old packages before uninstall old packages.
 
 **--batch**
 
@@ -38,19 +38,19 @@ Run an upgrading process in a batch mode (with BATCH=yes).
 
 **-c**, **--config**
 
-Do “make config-conditional” before build.
+Do “make config-conditional” before build. See also, **--no-config**.
 
 **-C**, **--force-config**
 
-Do “make config” before build.
+Do “make config” before build. See also, **--no-force-config**.
 
 **--clean**
 
-Do “make clean” before build.
+Do “make clean” before build. See also, **-w**, **--no-clean**.
 
 **--cleanup**
 
-Do “make clean” after build. This is the default.
+Do “make clean” after build. This is the default. See also, **-W**, **--no-cleanup**.
 
 **-d**, **-R**
 
@@ -58,7 +58,9 @@ In addition to the specified packages, replace all packages that required by tho
 
 **-dd**, **-RR**
 
-Strictly checking dependencies more than -d, -R, e.g. build dependencies. However, this mode is very slow.
+Strictly checking dependencies more than **-d**, **-R**, e.g. build dependencies. However, this mode is very slow. So, pkg_replace creates               temporary files in the PKG_REPLACE_DB_DIR directory to run as fast as possible.  See config file, pkg_replace.conf.sample.  If you set **--no-cleandeps**, pkg_replace does not clean this directory.
+
+This option may fail when there are dependency problems (e.g., packages have looped dependencies, packages removed the ports tree). Especially, be careful when using **-a** option at the same time.
 
 **--debug**
 
@@ -112,9 +114,29 @@ Specify arguments to prepend to each make(1) command.
 
 Do not actually replace any packages.
 
-**--noconfig**
+**--no-backup-package**
+
+Do not keep backup packages the old versions.  Override **-b**.
+
+**--no-configfile**
 
 Do not read the configuration file.
+
+**--no-cleandeps**
+
+Do not clean PKG_REPLACE_DB_DIR.  See also, **-dd**, **-RR**.
+
+**--no-config**
+
+Do not “make config-conditional” bofore build.  Override **--config**.
+
+**--no-force-config**
+
+Do not “make config” bofore build.  Override **--force-config**.
+
+**--no-verbose**
+
+Turn off verbose output.  Override **-v**, **--verbose**.
 
 **-N**
 
@@ -150,9 +172,9 @@ Unlock packages before deinstall packages and lock packages again after install.
 
 **-u**
 
-Do not preserve old shared libraries. By default, pkg_replace preserves old shared libraries in PKGCOMPATDIR.
+Do not preserve old shared libraries. By default, pkg_replace preserves old shared libraries in PKGCOMPATDIR. But if the new library and the old library have the same name, the old library is removed from PKGCOMPATDIR.
 
-**-v**
+**-v**, **--verbose**
 
 Turn on verbose output.
 
@@ -166,26 +188,33 @@ Print pkg_replace version.
 
 **-w**, **--noclean**
 
-Do not “make clean” before each build. This is the default.
+Do not “make clean” before each build. This is the default. See also, **--clean**.
 
 **-W**, **--nocleanup**
 
-Do not “make clean” after each installation.
+Do not “make clean” after each installation. See also, **--cleanup**.
 
-**-x** GLOB
+**-x** glob
 
 Do not replace packages matching the specified glob pattern.
+
+**-X** glob
+
+Remove the libraries in PKGCOMPATDIR, when the specified packages have the libraries with the same name as the one in PKGCOMPATDIR. This may be useful when there are errors due to a mixture of old and new libraries.
+
 ## EXAMPLES
 * **pkgname** examples:
+
 name-version, name and shell glob.
 
-`glib-2.36.3_2`, `glib` and `“glib∗”`
+`glib-2.36.3_2`, `glib` and `“glib∗”` or `glib\*`
 
 * **pkgorigin** examples:
 
 `devel/glib20`
 
 * **Path**:
+
 Absolute and relative paths are allowed.
 
 `/home/foo/my_ports/audio/mpg123`, `../../audio/mpg123`
