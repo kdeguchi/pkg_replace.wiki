@@ -9,7 +9,7 @@ pkg_replace [ -abBcCddfFhiJknNOpPPqrRRUuvVwW]
 [ --version | --no-verbose ] 
 [--no-backup] [--no-cleandeps] [ --no-configfile]
 [ -j jobs] [ -l file] [ -L prefix] [ -m make_args] [ -M make_env]
-[-t make_target] [ -x pkgname] [[pkgname[=package]] [package]
+[-t make_target] [ -x pkgname] [pkgname[=package]] [package]
 [pkgorigin] . . .]
 ## DESCRIPTION
 The pkg_replace command is used to upgrade installed packages.
