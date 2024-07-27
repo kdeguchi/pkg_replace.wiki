@@ -1,17 +1,19 @@
 ## NAME
 pkg_replace — a utility for upgrading installed packages
+
 ## SYNOPSIS
-pkg_replace [ -abBcCddfFhiJknNOpPPqrRRUuvVwW]
-[ --all ] [ --automatic ] [ --batch ] [ --debug ]
-[--backup-package|--no-backup-package]
-[ --clean | --no-clean] [ --cleanup | --no-cleanup ]
+pkg_replace [ -abBcCddfFhiJknNOpPPqrRRuUvVwW]
+[ --all ] [ --automatic ] [ --batch ][--backup-package | --no-backup-package]
+[ --clean | --no-clean] [ --cleanup | --no-cleanup ] [ --cleandeps ]
 [ --config | --no-config ] [ --force-config | --no-force-config ]
-[ --version | --no-verbose ] 
-[--no-backup] [--no-cleandeps] [ --no-configfile]
+[ --debug ] [ --makedb ] [--no-backup] [--no-cleandeps] [ --no-configfile]
+[ --verbose | --no-verbose ] [ --version ]
 [ -j jobs] [ -l file] [ -L prefix] [ -m make_args] [ -M make_env]
 [ -t make_target] [ -x pkgname] [ [pkgname[=package]] [package] [pkgorigin] ...]
+
 ## DESCRIPTION
 The pkg_replace command is used to upgrade installed packages.
+
 ## OPTIONS
 The following options are supported:
 
@@ -47,6 +49,10 @@ Do “make config” before build. See also, **--no-force-config**.
 
 Do “make clean” before build. See also, **-w**, **--no-clean**.
 
+**--cleandeps**
+
+Clean files that record dependencies in the PKG_REPLACE_DB_DIR.  This option overrides **--no-cleandeps**. By default, pkg_replace do not clean files in the PKG_REPLACE_DB_DIR. This option should be useful when the dependencies of packages are new or modified. See also, **-dd**, **-RR**.
+
 **--cleanup**
 
 Do “make clean” after build. This is the default. See also, **-W**, **--no-cleanup**.
@@ -57,7 +63,7 @@ In addition to the specified packages, replace all packages that required by tho
 
 **-dd**, **-RR**
 
-Strictly checking dependencies more than **-d**, **-R**, e.g. build dependencies. However, this mode is very slow. So, pkg_replace creates               temporary files in the PKG_REPLACE_DB_DIR directory to run as fast as possible.  See config file, pkg_replace.conf.sample.  If you set **--no-cleandeps**, pkg_replace does not clean this directory.
+Strictly checking dependencies more than **-d**, **-R**, e.g. build dependencies.  However, this mode is slow.  So, pkg_replace creates files that record dependencies in the PKG_REPLACE_DB_DIR directory to run as fast as possible.  See config file, pkg_replace.conf.sample.  If you set **--cleandeps**, pkg_replace clean these files in the PKG_REPLACE_DB_DIR.
 
 This option may fail when there are dependency problems (e.g., packages have looped dependencies, packages removed the ports tree). Especially, be careful when using **-a** option at the same time.
 
@@ -117,13 +123,13 @@ Do not actually replace any packages.
 
 Do not keep backup packages the old versions.  Override **-b**.
 
+**--no-cleandeps**
+
+Do not clean the PKG_REPLACE_DB_DIR. This is the default. See also, **-dd**, **-RR**.
+
 **--no-configfile**
 
 Do not read the configuration file.
-
-**--no-cleandeps**
-
-Do not clean PKG_REPLACE_DB_DIR.  See also, **-dd**, **-RR**.
 
 **--no-config**
 
@@ -264,11 +270,14 @@ or
 
 ## COMPATIBILITY
 The portupgrade(1) options -A, -B, -D, -e, -o, -q, -s, -S and -y are no longer supported.
+
 ## SEE ALSO
 portupgrade(1), pkg(8), ports(7),
+
 ## AUTHORS
 Securedog <securedog@users.sourceforge.jp>
 
 Ken DEGUCHI <kdeguchi@sz.tokoha-u.ac.jp>
+
 ## BUGS
 Sure to be some.
