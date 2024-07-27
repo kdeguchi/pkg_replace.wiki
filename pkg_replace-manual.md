@@ -3,7 +3,7 @@ pkg_replace — a utility for upgrading installed packages
 
 ## SYNOPSIS
 pkg_replace [ -abBcCddfFhiJknNOpPPqrRRuUvVwW]
-[ --all ] [ --automatic ] [ --batch ][--backup-package | --no-backup-package]
+[ --all ] [ --automatic ] [ --batch ] [--backup-package | --no-backup-package]
 [ --clean | --no-clean] [ --cleanup | --no-cleanup ] [ --cleandeps ]
 [ --config | --no-config ] [ --force-config | --no-force-config ]
 [ --debug ] [ --makedb ] [--no-backup] [--no-cleandeps] [ --no-configfile]
