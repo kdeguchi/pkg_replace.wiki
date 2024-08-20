@@ -221,7 +221,7 @@ Default is https://pkg.FreeBSD.org .
 
 **PKGCOMPATDIR**
 
-Defaut location is %%PKGCOMPATDIR%%.
+Defaut location is /usr/local/lib/compat/pkg.
 
 **PKGREPOSITORY**
 
