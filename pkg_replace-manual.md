@@ -211,7 +211,7 @@ Do not replace packages matching the specified glob pattern.
 
 Remove the libraries in PKGCOMPATDIR, when the specified packages have the libraries with the same name as the one in PKGCOMPATDIR. This may be useful when there are errors due to a mixture of old and new libraries.
 
-##VARIABLES
+##VARIABLES##
 
 See also, pkg_replace.conf.
 
