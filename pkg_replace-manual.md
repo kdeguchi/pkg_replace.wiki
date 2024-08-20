@@ -211,6 +211,26 @@ Do not replace packages matching the specified glob pattern.
 
 Remove the libraries in PKGCOMPATDIR, when the specified packages have the libraries with the same name as the one in PKGCOMPATDIR. This may be useful when there are errors due to a mixture of old and new libraries.
 
+##VARIABLES
+
+See also, pkg_replace.conf.
+
+**PACKAGEROOT**
+
+Default is https://pkg.FreeBSD.org .
+
+**PKGCOMPATDIR**
+
+Defaut location is %%PKGCOMPATDIR%%.
+
+**PKGREPOSITORY**
+
+Default location is /var/cache/pkg/All.
+
+**PKG_REPLACE_DB_DIR**
+
+Default location is /var/db/pkg_replace.
+
 ## EXAMPLES
 * **pkgname** examples:
 
