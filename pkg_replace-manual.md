@@ -111,6 +111,10 @@ Save the logs in the files that begins with PREFIX.
 
 Specify arguments to append to each make(1) command. Please see section EXAMPLES.
 
+**--makedb**
+
+Create files that record dependencies of packages in the PKG_REPLACE_DB_DIR.
+
 **-M** ARGS
 
 Specify arguments to prepend to each make(1) command.
