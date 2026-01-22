@@ -140,7 +140,7 @@ This is the default.  See also, **-dd**, **-RR**.
 
 Do not update the `PKG_REPLACE_DB_DIR`.
 This option overrides **--updatedb** and pkg_replace do not update files in the `PKG_REPLACE_DB_DIR`.
-See also, -dd, -RR.
+See also, **-dd**, **-RR**.
 
 **-M** ARGS
 
