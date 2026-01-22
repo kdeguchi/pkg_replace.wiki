@@ -119,7 +119,7 @@ Save the logs in the files that begins with PREFIX.
 
 **-m** ARGS
 
-Specify arguments to append to each make(1) command. Please see section EXAMPLES.
+Specify arguments to append to each make(1) command. Please see section [EXAMPLES](https://github.com/kdeguchi/pkg_replace/wiki/pkg_replace-manual#examples).
 
 **--makedb**
 
