@@ -68,7 +68,7 @@ In addition to the specified packages, replace all packages that required by tho
 
 Strictly checking dependencies more than **-d**, **-R**, e.g. build dependencies.
 However, this mode is slow.
-So, pkg_replace creates files that record dependencies in the `PKG_REPLACE_DB_DIR` directory to run as fast as possible.
+So, pkg_replace creates cache files that record dependencies in the `PKG_REPLACE_DB_DIR` directory to run as fast as possible.
 See config file, pkg_replace.conf.sample.
 If you set **--cleandb**, pkg_replace clean these files in the `PKG_REPLACE_DB_DIR`.
 
@@ -123,22 +123,22 @@ Specify arguments to append to each make(1) command. Please see section EXAMPLES
 
 **--makedb**
 
-Create files that record dependencies of packages in the `PKG_REPLACE_DB_DIR`.
+Create cache files only that record dependencies of packages in the `PKG_REPLACE_DB_DIR`.
 
 **--cleandb**
 
-Clean files that record dependencies in the `PKG_REPLACE_DB_DIR`.
+Clean cache files that record dependencies in the `PKG_REPLACE_DB_DIR`.
 This option should be useful when the dependencies of packages are new or modified.
 See also, **-dd**, **-RR**.
 
 **--updatedb**
 
-Update files that record dependencies in the `PKG_REPLACE_DB_DIR`.
+Update cache files that record dependencies in the `PKG_REPLACE_DB_DIR`.
 This is the default.  See also, **-dd**, **-RR**.
 
 **--no-updatedb**
 
-Do not update the `PKG_REPLACE_DB_DIR`.
+Do not update cache files in the `PKG_REPLACE_DB_DIR`.
 This option overrides **--updatedb** and pkg_replace do not update files in the `PKG_REPLACE_DB_DIR`.
 See also, **-dd**, **-RR**.
 
