@@ -4,10 +4,10 @@ pkg_replace — a utility for upgrading installed packages
 ## SYNOPSIS
 pkg_replace [ -abBcCddfFhiJknNOpPPqrRRuUvVwW]
 [ --all ] [ --automatic ] [ --batch ] [--backup-package | --no-backup-package]
-[ --clean | --no-clean] [ --cleanup | --no-cleanup ] [ --cleandeps ]
+[ --clean | --no-clean] [ --cleanup | --no-cleanup ]
 [ --config | --no-config ] [ --force-config | --no-force-config ]
-[ --debug ] [ --makedb ] [--no-backup] [--no-cleandeps] [ --no-configfile]
-[ --verbose | --no-verbose ] [ --version ]
+[ --debug ] [ --makedb ] [--cleandb] [--updatedb | --no-updatedb]
+[--no-backup] [ --no-configfile] [ --verbose | --no-verbose ] [ --version ]
 [ -j jobs] [ -l file] [ -L prefix] [ -m make_args] [ -M make_env]
 [ -t make_target] [ -x pkgname] [ [pkgname[=package]] [package] [pkgorigin] ...]
 
@@ -23,11 +23,14 @@ Do with all the installed packages.
 
 **--automatic**
 
-Set automatic flag for the package. This affects the operation of pkg-autoremove(8).
+Set automatic flag for the package.
+This affects the operation of pkg-autoremove(8).
 
 **-b**, **--backup-package**
 
-Keep backup packages of the old versions. By default, the created backup package will be deleted after installation. See also, **--no-backup-package**.
+Keep backup packages of the old versions.
+By default, the created backup package will be deleted after installation.
+See also, **--no-backup-package**.
 
 **-B, --no-backup**
 
@@ -39,23 +42,23 @@ Run an upgrading process in a batch mode (with BATCH=yes).
 
 **-c**, **--config**
 
-Do “make config-conditional” before build. See also, **--no-config**.
+Do “make config-conditional” before build.
+See also, **--no-config**.
 
 **-C**, **--force-config**
 
-Do “make config” before build. See also, **--no-force-config**.
+Do “make config” before build.
+See also, **--no-force-config**.
 
 **--clean**
 
-Do “make clean” before build. See also, **-w**, **--no-clean**.
-
-**--cleandeps**
-
-Clean files that record dependencies in the PKG_REPLACE_DB_DIR.  This option overrides **--no-cleandeps**. By default, pkg_replace do not clean files in the PKG_REPLACE_DB_DIR. This option should be useful when the dependencies of packages are new or modified. See also, **-dd**, **-RR**.
+Do “make clean” before build.
+See also, **-w**, **--no-clean**.
 
 **--cleanup**
 
-Do “make clean” after build. This is the default. See also, **-W**, **--no-cleanup**.
+Do “make clean” after build. This is the default.
+See also, **-W**, **--no-cleanup**.
 
 **-d**, **-R**
 
@@ -63,13 +66,19 @@ In addition to the specified packages, replace all packages that required by tho
 
 **-dd**, **-RR**
 
-Strictly checking dependencies more than **-d**, **-R**, e.g. build dependencies.  However, this mode is slow.  So, pkg_replace creates files that record dependencies in the PKG_REPLACE_DB_DIR directory to run as fast as possible.  See config file, pkg_replace.conf.sample.  If you set **--cleandeps**, pkg_replace clean these files in the PKG_REPLACE_DB_DIR.
+Strictly checking dependencies more than **-d**, **-R**, e.g. build dependencies.
+However, this mode is slow.
+So, pkg_replace creates files that record dependencies in the `PKG_REPLACE_DB_DIR` directory to run as fast as possible.
+See config file, pkg_replace.conf.sample.
+If you set **--cleandeps**, pkg_replace clean these files in the `PKG_REPLACE_DB_DIR`.
 
-This option may fail when there are dependency problems (e.g., packages have looped dependencies, packages removed the ports tree). Especially, be careful when using **-a** option at the same time.
+This option may fail when there are dependency problems (e.g., packages have looped dependencies, packages removed the ports tree).
+Especially, be careful when using **-a** option at the same time.
 
 **--debug**
 
-Debug mode. Execute with “set -x” option.
+Debug mode.
+Execute with “set -x” option.
 
 **-f**
 
@@ -89,7 +98,8 @@ Turn on interactive mode.
 
 **-j** jobs
 
-Number of parallel jobs. Default value gets from ‘sysctl -n hw.ncpu‘.
+Number of parallel jobs.
+Default value gets from ‘sysctl -n hw.ncpu‘.
 
 **-J**
 
@@ -113,7 +123,24 @@ Specify arguments to append to each make(1) command. Please see section EXAMPLES
 
 **--makedb**
 
-Create files that record dependencies of packages in the PKG_REPLACE_DB_DIR.
+Create files that record dependencies of packages in the `PKG_REPLACE_DB_DIR`.
+
+**--cleandb**
+
+Clean files that record dependencies in the `PKG_REPLACE_DB_DIR`.
+This option should be useful when the dependencies of packages are new or modified.
+See also, **-dd**, **-RR**.
+
+**--updatedb**
+
+Update files that record dependencies in the `PKG_REPLACE_DB_DIR`.
+This is the default.  See also, **-dd**, **-RR**.
+
+**--no-updatedb**
+
+Do not update the `PKG_REPLACE_DB_DIR`.
+This option overrides **--updatedb** and pkg_replace do not update files in the `PKG_REPLACE_DB_DIR`.
+See also, -dd, -RR.
 
 **-M** ARGS
 
@@ -125,11 +152,8 @@ Do not actually replace any packages.
 
 **--no-backup-package**
 
-Do not keep backup packages the old versions.  Override **-b**.
-
-**--no-cleandeps**
-
-Do not clean the PKG_REPLACE_DB_DIR. This is the default. See also, **-dd**, **-RR**.
+Do not keep backup packages the old versions.
+Override **-b**.
 
 **--no-configfile**
 
@@ -137,15 +161,18 @@ Do not read the configuration file.
 
 **--no-config**
 
-Do not “make config-conditional” bofore build.  Override **--config**.
+Do not “make config-conditional” bofore build.
+Override **--config**.
 
 **--no-force-config**
 
-Do not “make config” bofore build.  Override **--force-config**.
+Do not “make config” bofore build.
+Override **--force-config**.
 
 **--no-verbose**
 
-Turn off verbose output.  Override **-v**, **--verbose**.
+Turn off verbose output.
+Override **-v**, **--verbose**.
 
 **-N**
 
@@ -161,7 +188,8 @@ Do “make package”.
 
 **-P**
 
-Use binary packages instead of installing from source. pkg_replace finds them from the directory specified by PKGREPOSITORY, and the remote site specified by PACKAGEROOT.
+Use binary packages instead of installing from source.
+pkg_replace finds them from the directory specified by `PKGREPOSITORY`, and the remote site specified by `PACKAGEROOT`.
 
 **-PP**
 
@@ -181,7 +209,9 @@ Unlock packages before deinstall packages and lock packages again after install.
 
 **-u**
 
-Do not preserve old shared libraries. By default, pkg_replace preserves old shared libraries in PKGCOMPATDIR. But if the new library and the old library have the same name, the old library is removed from PKGCOMPATDIR.
+Do not preserve old shared libraries.
+By default, pkg_replace preserves old shared libraries in `PKGCOMPATDIR`.
+But if the new library and the old library have the same name, the old library is removed from `PKGCOMPATDIR`.
 
 **-v**, **--verbose**
 
@@ -197,11 +227,13 @@ Print pkg_replace version.
 
 **-w**, **--noclean**
 
-Do not “make clean” before each build. This is the default. See also, **--clean**.
+Do not “make clean” before each build. This is the default.
+See also, **--clean**.
 
 **-W**, **--nocleanup**
 
-Do not “make clean” after each installation. See also, **--cleanup**.
+Do not “make clean” after each installation.
+See also, **--cleanup**.
 
 **-x** glob
 
@@ -209,25 +241,26 @@ Do not replace packages matching the specified glob pattern.
 
 **-X** glob
 
-Remove the libraries in PKGCOMPATDIR, when the specified packages have the libraries with the same name as the one in PKGCOMPATDIR. This may be useful when there are errors due to a mixture of old and new libraries.
+Remove the libraries in `PKGCOMPATDIR`, when the specified packages have the libraries with the same name as the one in `PKGCOMPATDIR`.
+This may be useful when there are errors due to a mixture of old and new libraries.
 
 ## VARIABLES
 
 See also, pkg_replace.conf.
 
-**PACKAGEROOT**
+`PACKAGEROOT`
 
 Default is https://pkg.FreeBSD.org .
 
-**PKGCOMPATDIR**
+`PKGCOMPATDIR`
 
 Defaut location is /usr/local/lib/compat/pkg.
 
-**PKGREPOSITORY**
+`PKGREPOSITORY`
 
 Default location is /var/cache/pkg/All.
 
-**PKG_REPLACE_DB_DIR**
+`PKG_REPLACE_DB_DIR`
 
 Default location is /var/db/pkg_replace.
 
