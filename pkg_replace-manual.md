@@ -70,7 +70,7 @@ Strictly checking dependencies more than **-d**, **-R**, e.g. build dependencies
 However, this mode is slow.
 So, pkg_replace creates files that record dependencies in the `PKG_REPLACE_DB_DIR` directory to run as fast as possible.
 See config file, pkg_replace.conf.sample.
-If you set **--cleandeps**, pkg_replace clean these files in the `PKG_REPLACE_DB_DIR`.
+If you set **--no-updatedb**, pkg_replace clean these files in the `PKG_REPLACE_DB_DIR`.
 
 This option may fail when there are dependency problems (e.g., packages have looped dependencies, packages removed the ports tree).
 Especially, be careful when using **-a** option at the same time.
