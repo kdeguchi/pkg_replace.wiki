@@ -1,6 +1,6 @@
 # Regarding Execution Speed
 
-Starting with pkg_replace-20260121, we cached pkg query results in a file to improve execution speed.
+Starting with pkg_replace-20260121, we cached `pkg query` results in cache files to improve execution speed.
 This resulted in a speed increase of approximately 30% to 50%. Specifically, with the cache, pkg_replace -V became about twice as fast.
 
 # About PKG_REPLACE_DB_DIR
