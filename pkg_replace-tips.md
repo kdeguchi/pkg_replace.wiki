@@ -6,7 +6,7 @@ This resulted in a speed increase of approximately 30% to 50%. Specifically, wit
 # About PKG_REPLACE_DB_DIR
 
 Set the permissions for `PKG_REPLACE_DB_DIR` (default: `/var/db/pkg_replace`) to 775 and add yourself to the group.
-This allows pkg_replace -V to run without root privileges.
+This allows `pkg_replace -V` to run without root privileges.
 
 # Method to save time by not building dependencies during build
 
