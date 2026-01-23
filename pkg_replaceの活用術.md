@@ -13,7 +13,7 @@ pkg_replace-20260121 から実行スピードをあげるため、 `pkg query` �
 pkg_replace.conf に以下のように追加する。
 これで `PKGREPOSITORY` に保存してあるものは `pkg add -A`で追加される。
 ただし、依存するものとの整合性が取れない場合もあるので注意する。
-無効にしたいときは `env NO_MISSING pkg_replace` のようにすれば実行されない。
+無効にしたいときは `env NO_MISSING pkg_replace ...` のようにすれば実行されない。
 
 ```
 BEFOREBUILD= {
