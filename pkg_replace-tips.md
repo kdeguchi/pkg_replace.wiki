@@ -21,9 +21,12 @@ BEFOREBUILD= {
 }
 ...
 _missing_pkgs_add() {
-  local missing_pkgs= builddeps= portdir= pkgname= file=
+  local overlay= missing_pkgs= builddeps= portdir= pkgname= file=
   istrue ${NO_MISSING} && return 0;
-  builddeps=$( cd "$(get_overlay_dir ${pkg_origin})/${pkg_origin}" && ${PKG_MAKE} build-depends-list )
+  for overlay in ${OVERLAYS} ${PORTSDIR}; do
+    [ -f "${overlay}/${pkg_origin}/Makefile" ] && portdir="${overlay}/${pkg_origin}"  && break
+  done
+  builddeps=$( cd "${portdir}" && ${PKG_MAKE} build-depends-list )
   missing_pkgs=${builddeps}
   for portdir in ${builddeps}; do
     missing_pkgs=${missing_pkgs}' '$( cd ${portdir} && ${PKG_MAKE} run-depends-list )
