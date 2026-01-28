@@ -18,54 +18,55 @@ The pkg_replace command is used to upgrade installed packages.
 The following options are supported:
 
 **-a**, **--all**
-
 Do with all the installed packages.
 
 **--automatic**
-
 Set automatic flag for the package.
 This affects the operation of pkg-autoremove(8).
 
-**-b**, **--backup-package**
+**-B, --no-backup**
+Do not backup old packages before uninstall old packages.
 
+**-b**, **--backup-package**
 Keep backup packages of the old versions.
 By default, the created backup package will be deleted after installation.
 See also, **--no-backup-package**.
 
-**-B, --no-backup**
-
-Do not backup old packages before uninstall old packages.
+**--no-backup-package**
+Do not keep backup packages the old versions.
+Override **-b**.
 
 **--batch**
-
 Run an upgrading process in a batch mode (with BATCH=yes).
 
 **-c**, **--config**
-
 Do “make config-conditional” before build.
 See also, **--no-config**.
 
-**-C**, **--force-config**
+**--no-config**
+Do not “make config-conditional” bofore build.
+Override **--config**.
 
+**-C**, **--force-config**
 Do “make config” before build.
 See also, **--no-force-config**.
 
-**--clean**
+**--no-force-config**
+Do not “make config” bofore build.
+Override **--force-config**.
 
+**--clean**
 Do “make clean” before build.
 See also, **-w**, **--no-clean**.
 
 **--cleanup**
-
 Do “make clean” after build. This is the default.
 See also, **-W**, **--no-cleanup**.
 
 **-d**, **-R**
-
 In addition to the specified packages, replace all packages that required by those packages as well.
 
 **-dd**, **-RR**
-
 Strictly checking dependencies more than **-d**, **-R**, e.g. build dependencies.
 However, this mode is slow.
 So, pkg_replace creates cache files that record dependencies in the `PKG_REPLACE_DB_DIR` directory to run as fast as possible.
@@ -76,173 +77,123 @@ This option may fail when there are dependency problems (e.g., packages have loo
 Especially, be careful when using **-a** option at the same time.
 
 **--debug**
-
 Debug mode.
 Execute with “set -x” option.
 
-**-f**
-
-Force to replace packages.
-
 **-F**
-
 Fetch distfiles or packages, do not replace.
 
-**-h**
+**-f**
+Force to replace packages.
 
+**-h**
 Show help and exit.
 
 **-i**
-
 Turn on interactive mode.
 
-**-j** jobs
+**-J**
+Do not install the target packages, but install the dependencies.
 
+**-j** jobs
 Number of parallel jobs.
 Default value gets from ‘sysctl -n hw.ncpu‘.
 
-**-J**
-
-Do not install the target packages, but install the dependencies.
-
 **-k**
-
 Force the upgrade of a package even if some of the requisite packages have failed to upgrade in advance.
 
-**-l** FILE
-
-Save the results to FILE. By default, pkg_replace does not save results.
-
 **-L** PREFIX
-
 Save the logs in the files that begins with PREFIX.
 
-**-m** ARGS
+**-l** FILE
+Save the results to FILE. By default, pkg_replace does not save results.
 
+**-M** ARGS
+Specify arguments to prepend to each make(1) command.
+
+**-m** ARGS
 Specify arguments to append to each make(1) command. Please see section [EXAMPLES](https://github.com/kdeguchi/pkg_replace/wiki/pkg_replace-manual#examples).
 
 **--makedb**
-
 Create cache files only that record dependencies of packages in the `PKG_REPLACE_DB_DIR`.
 
 **--cleandb**
-
 Clean cache files that record dependencies in the `PKG_REPLACE_DB_DIR`.
 This option should be useful when the dependencies of packages are new or modified.
 See also, **-dd**, **-RR**.
 
 **--updatedb**
-
 Update cache files that record dependencies in the `PKG_REPLACE_DB_DIR`.
 This is the default.  See also, **-dd**, **-RR**.
 
 **--no-updatedb**
-
 Do not update cache files in the `PKG_REPLACE_DB_DIR`.
 This option overrides **--updatedb** and pkg_replace do not update files in the `PKG_REPLACE_DB_DIR`.
 See also, **-dd**, **-RR**.
 
-**-M** ARGS
-
-Specify arguments to prepend to each make(1) command.
-
-**-n**
-
-Do not actually replace any packages.
-
-**--no-backup-package**
-
-Do not keep backup packages the old versions.
-Override **-b**.
-
-**--no-configfile**
-
-Do not read the configuration file.
-
-**--no-config**
-
-Do not “make config-conditional” bofore build.
-Override **--config**.
-
-**--no-force-config**
-
-Do not “make config” bofore build.
-Override **--force-config**.
-
-**--no-verbose**
-
-Turn off verbose output.
-Override **-v**, **--verbose**.
-
 **-N**
-
 Install new packages, do not replace.
 
-**-O**
+**-n**
+Do not actually replace any packages.
 
+**--no-configfile**
+Do not read the configuration file.
+
+**-O**
 Do not check the dependencies before building the target packages.
 
-**-p**
-
-Do “make package”.
-
 **-P**
-
 Use binary packages instead of installing from source.
 pkg_replace finds them from the directory specified by `PKGREPOSITORY`, and the remote site specified by `PACKAGEROOT`.
 
 **-PP**
-
 Be forced to use binary packages. Never use the port even if a package is not available either locally or remotely.
 
-**-r**
+**-p**
+Do “make package”.
 
+**-r**
 In addition to the specified packages, replace all packages that depend on those packages as well.
 
 **-t** make_target
-
 Do “make make_target” only.
 
 **-U**
-
 Unlock packages before deinstall packages and lock packages again after install.
 
 **-u**
-
 Do not preserve old shared libraries.
 By default, pkg_replace preserves old shared libraries in `PKGCOMPATDIR`.
 But if the new library and the old library have the same name, the old library is removed from `PKGCOMPATDIR`.
 
-**-v**, **--verbose**
-
-Turn on verbose output.
-
 **-V**
-
 List the installed packages that need updating.
 
-**--version**
+**-v**, **--verbose**
+Turn on verbose output.
 
+**--no-verbose**
+Turn off verbose output.
+Override **-v**, **--verbose**.
+
+**--version**
 Print pkg_replace version.
 
-**-w**, **--noclean**
-
-Do not “make clean” before each build. This is the default.
-See also, **--clean**.
-
 **-W**, **--nocleanup**
-
 Do not “make clean” after each installation.
 See also, **--cleanup**.
 
-**-x** glob
-
-Do not replace packages matching the specified glob pattern.
+**-w**, **--noclean**
+Do not “make clean” before each build. This is the default.
+See also, **--clean**.
 
 **-X** glob
-
 Remove the libraries in `PKGCOMPATDIR`, when the specified packages have the libraries with the same name as the one in `PKGCOMPATDIR`.
 This may be useful when there are errors due to a mixture of old and new libraries.
+
+**-x** glob
+Do not replace packages matching the specified glob pattern.
 
 ## VARIABLES
 
