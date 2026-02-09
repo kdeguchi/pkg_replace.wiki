@@ -91,7 +91,7 @@ This option may fail when there are dependency problems (e.g., packages have loo
 Especially, be careful when using **-a** option at the same time.
 
 When package `foo` and `bar` have loop dependencies,
-specifying `-x foo` excludes foo from the dependency check using the option **-dd** as follow:
+specifying `-x foo` excludes `foo` from the dependency check using the option **-dd** as follow:
 `pkg_replace -x foo -dd bar`
 
 **--debug**
@@ -249,7 +249,7 @@ This may be useful when there are errors due to a mixture of old and new librari
 Do not replace packages matching the specified glob pattern.
 
 When package `foo` and `bar` have loop dependencies,
-specifying `-x foo` excludes foo from the dependency check using the option **-dd** as follow:
+specifying `-x foo` excludes `foo` from the dependency check using the option **-dd** as follow:
 `pkg_replace -x foo -dd bar`
 
 ## VARIABLES
