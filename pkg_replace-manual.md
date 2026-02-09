@@ -90,6 +90,10 @@ If you set **--cleandb**, pkg_replace clean these files in the `PKG_REPLACE_DB_D
 This option may fail when there are dependency problems (e.g., packages have looped dependencies, packages removed the ports tree).
 Especially, be careful when using **-a** option at the same time.
 
+When package `foo` and `bar` have loop dependencies,
+specifying `-x foo` excludes foo from the dependency check using the option **-dd** as follow:
+`pkg_replace -x foo -dd bar`
+
 **--debug**
 
 Debug mode.
@@ -243,6 +247,10 @@ This may be useful when there are errors due to a mixture of old and new librari
 **-x** glob
 
 Do not replace packages matching the specified glob pattern.
+
+When package `foo` and `bar` have loop dependencies,
+specifying `-x foo` excludes foo from the dependency check using the option **-dd** as follow:
+`pkg_replace -x foo -dd bar`
 
 ## VARIABLES
 
